@@ -9,7 +9,7 @@ use App\Models\Product;
 class ProductController extends Controller
 {
     public function index(){
-        $products = Product::paginat(5);
+        $products = Product::paginate(5);
 
         return ProductResource::collection($products);
 

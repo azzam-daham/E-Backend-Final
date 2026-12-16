@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ContactUsController;
+use App\Http\Controllers\LandingPage\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +18,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/products', [ProductController::class, 'index']);
+Route::post('/contact-us', [ContactUsController::class, 'store']);
