@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\ContactUsController;
+use App\Http\Controllers\LandingPage\ContactUsController;
 use App\Http\Controllers\LandingPage\ProductController;
+use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,4 +21,4 @@ Route::get('/', function () {
 });
 
 Route::get('/products', [ProductController::class, 'index']);
-Route::post('/contact-us', [ContactUsController::class, 'store']);
+Route::post('/contact-us', [ContactUsController::class, 'store'])->withoutMiddleware(VerifyCsrfToken::class);
