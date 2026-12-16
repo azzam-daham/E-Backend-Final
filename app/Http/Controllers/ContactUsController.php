@@ -22,7 +22,8 @@ class ContactUsController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $contact = ContactUs::find($id);
+        return ContactUsResource::make($contact);
     }
 
     /**
@@ -30,6 +31,13 @@ class ContactUsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $contact = ContactUs::find($id);
+
+        if($contact){
+            $contact->delete();
+            return response()->json(['data'=> 'Deleted succsefully']);
+        }else{
+            return response()->json(['data'=> 'there is no contact with this ID']);
+        }
     }
 }
