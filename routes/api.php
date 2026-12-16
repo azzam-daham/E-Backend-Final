@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StatisticsController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,13 @@ Route::get('/statistics', [StatisticsController::class, 'index']);
 // ------------------------Logout------------------------------  //
 
 Route::post('logout', [AuthController::class, 'logout']);
+
+// ------------------------ContactUs------------------------------  //
+
+Route::get('/contact-us', [ContactUsController::class, 'index']);
+Route::get('/contact-us/{id}', [ContactUsController::class, 'show']);
+Route::delete('/contact-us/{id}', [ContactUsController::class, 'destroy']);
+
 });
 
 
